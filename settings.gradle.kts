@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "ScheduleHubApp"
+rootProject.name = "n1ghtixx"
 include(":app")

@@ -40,7 +40,7 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
             views.setViewPadding(R.id.widget_root, padPx, padPx, padPx, padPx)
 
             val slotIds = listOf(R.id.tv_slot_1, R.id.tv_slot_2, R.id.tv_slot_3, R.id.tv_slot_4, R.id.tv_slot_5)
-            val baseSizes = listOf(12f, 17f, 12f, 12f, 11f)
+            val baseSizes = listOf(11f, 18f, 12f, 12f, 11f)
 
             for (i in slotIds.indices) {
                 val viewId = slotIds[i]

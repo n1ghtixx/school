@@ -42,6 +42,6 @@ data class AppSettings(
     val onboardingDone: Boolean = false,
     val widgetBgStyle: Int = 0,
     val widgetFontScale: Float = 1.0f,
-    val widgetPaddingDp: Int = 14,
+    val widgetPaddingDp: Int = 16,
     val widgetBlocks: List<String> = listOf("DATE_STATUS", "CURRENT_LESSON", "TIME_LEFT", "NEXT_LESSONS")
 )

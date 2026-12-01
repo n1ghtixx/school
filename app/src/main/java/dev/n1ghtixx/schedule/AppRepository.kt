@@ -12,15 +12,15 @@ import java.util.Locale
 import java.util.UUID
 
 object AppRepository {
-    private const val PREFS = "schedule_hub_prefs_v1"
-    private const val KEY_DATA = "hub_state_json"
+    private const val PREFS = "n1ghtixx_hub_prefs_v3"
+    private const val KEY_DATA = "hub_state_json_v3"
 
     private val timeFmt = DateTimeFormatter.ofPattern("HH:mm")
     private val ruLocale = Locale("ru", "RU")
     private val dateRuFmt = DateTimeFormatter.ofPattern("d MMMM", ruLocale)
 
     val dayNames = listOf("Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота")
-    val shortDayNames = listOf("Пн", "Вт", "Ср", "Чт", "Пт", "Сб")
+    val shortDayNames = listOf("ПН", "ВТ", "СР", "ЧТ", "ПТ", "СБ")
 
     val availableWidgetBlocks = listOf(
         "DATE_STATUS" to "Дата и статус урока",
@@ -136,8 +136,8 @@ object AppRepository {
                 notes = mutableListOf(
                     NoteItem(
                         UUID.randomUUID().toString(),
-                        "Добро пожаловать!",
-                        "Здесь можно записывать домашку, идеи и важные дела.",
+                        "Добро пожаловать, n1ghtixx!",
+                        "Здесь удобно хранить домашку, идеи и списки дел.",
                         formatDateLabel(LocalDate.now())
                     )
                 ),
@@ -235,7 +235,7 @@ object AppRepository {
                 onboardingDone = sObj.optBoolean("onboardingDone", false),
                 widgetBgStyle = sObj.optInt("widgetBgStyle", 0),
                 widgetFontScale = sObj.optDouble("widgetFontScale", 1.0).toFloat(),
-                widgetPaddingDp = sObj.optInt("widgetPaddingDp", 14),
+                widgetPaddingDp = sObj.optInt("widgetPaddingDp", 16),
                 widgetBlocks = blocks
             )
 
@@ -356,7 +356,7 @@ object AppRepository {
                 val b = bellMap[l.number] ?: continue
                 val start = LocalTime.parse(b.start, timeFmt)
                 val end = LocalTime.parse(b.end, timeFmt)
-                val room = if (l.room.isNotBlank()) " (каб. ${l.room})" else ""
+                val room = if (l.room.isNotBlank()) " • каб. ${l.room}" else ""
 
                 if (now < start) {
                     val mins = Duration.between(now, start).toMinutes()

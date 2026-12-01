@@ -7,7 +7,9 @@
 
     <application
         android:allowBackup="true"
-        android:label="Расписание"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="n1ghtixx"
         android:supportsRtl="true"
         android:theme="@style/Theme.Material3.Dark.NoActionBar">
 
@@ -27,7 +29,7 @@
         <receiver
             android:name=".ScheduleWidgetProvider"
             android:exported="true"
-            android:label="Расписание и события">
+            android:label="n1ghtixx • Виджет">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

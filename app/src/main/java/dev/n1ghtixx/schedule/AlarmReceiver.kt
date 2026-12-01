@@ -14,13 +14,13 @@ import androidx.core.app.NotificationCompat
 class AlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val label = intent.getStringExtra("label") ?: "Будильник / Таймер"
-        val channelId = "schedule_alarm_channel"
+        val channelId = "n1ghtixx_alarm_channel"
 
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val ch = NotificationChannel(
                 channelId,
-                "Будильники и таймеры",
+                "n1ghtixx • Будильники и таймеры",
                 NotificationManager.IMPORTANCE_HIGH
             )
             nm.createNotificationChannel(ch)
@@ -31,7 +31,7 @@ class AlarmReceiver : BroadcastReceiver() {
 
         val notif = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-            .setContentTitle("Сигнал: $label")
+            .setContentTitle("n1ghtixx • $label")
             .setContentText("Время срабатывания наступило!")
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setSound(soundUri)
