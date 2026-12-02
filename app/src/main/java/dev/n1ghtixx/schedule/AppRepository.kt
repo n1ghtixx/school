@@ -12,8 +12,8 @@ import java.util.Locale
 import java.util.UUID
 
 object AppRepository {
-    private const val PREFS = "n1ghtixx_hub_prefs_v3"
-    private const val KEY_DATA = "hub_state_json_v3"
+    private const val PREFS = "n1ghtixx_hub_prefs_v4"
+    private const val KEY_DATA = "hub_state_json_v4"
 
     private val timeFmt = DateTimeFormatter.ofPattern("HH:mm")
     private val ruLocale = Locale("ru", "RU")

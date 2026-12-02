@@ -13,7 +13,6 @@ import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.view.Gravity
-import android.view.View
 import android.view.WindowManager
 import android.widget.*
 import androidx.appcompat.app.AlertDialog
@@ -209,7 +208,6 @@ class MainActivity : AppCompatActivity() {
             setBackgroundColor(Color.parseColor(p.bg))
         }
 
-        // Top App Bar with n1ghtixx branding
         val topHeader = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -253,7 +251,6 @@ class MainActivity : AppCompatActivity() {
         topHeader.addView(helpBtn)
         rootLayout.addView(topHeader)
 
-        // Scrollable Content Area
         val scroll = ScrollView(this).apply {
             isVerticalScrollBarEnabled = false
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
@@ -265,7 +262,6 @@ class MainActivity : AppCompatActivity() {
         scroll.addView(contentContainer)
         rootLayout.addView(scroll)
 
-        // Floating Modern Bottom Nav Bar
         val navWrapper = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(14), dp(6), dp(14), dp(12))
@@ -333,7 +329,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // ==================== 0. УРОКИ И ЗВОНКИ ====================
     private fun renderLessonsSection() {
         val p = pal()
 
@@ -341,7 +336,6 @@ class MainActivity : AppCompatActivity() {
         val (curLesson, _) = AppRepository.resolveBlockText(this, state, "CURRENT_LESSON")
         val (timeLeft, _) = AppRepository.resolveBlockText(this, state, "TIME_LEFT")
 
-        // Gradient Hero Card
         val hero = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = gradientBox(p.heroStart, p.heroEnd, 24, p.heroStroke)
@@ -376,7 +370,6 @@ class MainActivity : AppCompatActivity() {
         })
         contentContainer.addView(hero)
 
-        // Custom Pill Day Selector
         val dayBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             background = roundedBox(p.cardTop, 18, p.cardStroke)
@@ -577,7 +570,6 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
-    // ==================== 1. СВОИ СОБЫТИЯ ====================
     private fun renderEventsSection() {
         val p = pal()
         contentContainer.addView(
@@ -586,8 +578,7 @@ class MainActivity : AppCompatActivity() {
 
         if (state.events.isEmpty()) {
             contentContainer.addView(TextView(this).apply {
-                text = "Событий пока нет.
-Добавь контрольную, тренировку, день рождения или встречу — ближайшее событие можно вывести прямо на виджет!"
+                text = "Событий пока нет. Добавь контрольную, тренировку или встречу — ближайшее событие можно вывести на виджет."
                 textSize = 14f
                 setTextColor(Color.parseColor(p.textSub))
                 background = gradientBox(p.cardTop, p.cardBottom, 20, p.cardStroke)
@@ -679,7 +670,6 @@ class MainActivity : AppCompatActivity() {
         b.show()
     }
 
-    // ==================== 2. ЗАМЕТКИ ====================
     private fun renderNotesSection() {
         val p = pal()
         contentContainer.addView(
@@ -760,11 +750,9 @@ class MainActivity : AppCompatActivity() {
         b.show()
     }
 
-    // ==================== 3. БУДИЛЬНИК И ТАЙМЕР ====================
     private fun renderTimeToolsSection() {
         val p = pal()
 
-        // Timer Card
         val timerCard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = gradientBox(p.heroStart, p.heroEnd, 24, p.heroStroke)
@@ -816,7 +804,6 @@ class MainActivity : AppCompatActivity() {
         )
         contentContainer.addView(timerCard)
 
-        // Alarms Section
         contentContainer.addView(
             pillButton("+ Добавить будильник", p.accent, "#FFFFFF") { showAddAlarmDialog() }
         )
@@ -961,11 +948,9 @@ class MainActivity : AppCompatActivity() {
         am.cancel(pi)
     }
 
-    // ==================== 4. СТУДИЯ: ТЕМА И КОНСТРУКТОР ВИДЖЕТА ====================
     private fun renderStudioSection() {
         val p = pal()
 
-        // Live Widget Preview Box
         contentContainer.addView(TextView(this).apply {
             text = "ПРЕДПРОСМОТР ВИДЖЕТА (LIVE)"
             textSize = 11f
@@ -1000,7 +985,6 @@ class MainActivity : AppCompatActivity() {
         }
         contentContainer.addView(previewCard)
 
-        // App Themes
         contentContainer.addView(TextView(this).apply {
             text = "ТЕМА ПРИЛОЖЕНИЯ"
             textSize = 11f
@@ -1028,7 +1012,6 @@ class MainActivity : AppCompatActivity() {
             contentContainer.addView(themeBtn)
         }
 
-        // Widget Constructor
         contentContainer.addView(TextView(this).apply {
             text = "СТИЛЬ И ЭЛЕМЕНТЫ ВИДЖЕТА"
             textSize = 11f
@@ -1074,7 +1057,6 @@ class MainActivity : AppCompatActivity() {
         }
         contentContainer.addView(sizeRow)
 
-        // Draggable/Reorderable Widget Blocks
         val blocks = state.settings.widgetBlocks.toMutableList()
         val labelMap = AppRepository.availableWidgetBlocks.toMap()
 
@@ -1159,12 +1141,16 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
-    // ==================== КОНФИДЕНЦИАЛЬНОСТЬ И ОБУЧАЛКА ====================
     private fun showPrivacyDialog(readOnly: Boolean = false) {
-        val text = "Правила конфиденциальности приложения «n1ghtixx»:\n\n" +
-            "1. Локальное хранение данных: все ваши уроки, звонки, личные события, заметки, будильники и настройки виджета хранятся исключительно в памяти вашего устройства.\n" +
-            "2. Отсутствие сбора и передачи данных: приложение не отправляет личную информацию на внешние серверы, не использует скрытую аналитику и не передаёт данные третьим лицам.\n" +
-            "3. Разрешения системы: доступ к уведомлениям и будильникам используется только для локального срабатывания установленных вами сигналов и таймеров.\n" +
+        val text = "Правила конфиденциальности приложения «n1ghtixx»:
+
+" +
+            "1. Локальное хранение данных: все ваши уроки, звонки, личные события, заметки, будильники и настройки виджета хранятся исключительно в памяти вашего устройства.
+" +
+            "2. Отсутствие сбора и передачи данных: приложение не отправляет личную информацию на внешние серверы, не использует скрытую аналитику и не передаёт данные третьим лицам.
+" +
+            "3. Разрешения системы: доступ к уведомлениям и будильникам используется только для локального срабатывания установленных вами сигналов и таймеров.
+" +
             "4. Контроль пользователя: вы можете в любой момент изменить или удалить любые записи в приложении."
 
         val builder = AlertDialog.Builder(this)
@@ -1187,10 +1173,14 @@ class MainActivity : AppCompatActivity() {
 
     private fun showTutorialDialog() {
         val steps = listOf(
-            "1/4 • Уроки и звонки\nНа вкладке «Уроки» уже загружено твоё расписание. Нажми на любую карточку урока, чтобы изменить предмет или кабинет.",
-            "2/4 • Свои события и заметки\nВо вкладках «События» и «Заметки» можно записывать контрольные, встречи, домашние задания и идеи.",
-            "3/4 • Будильник и таймер\nВо вкладке «Время» доступен быстрый таймер (5–45 мин) и будильники со звуком и вибрацией.",
-            "4/4 • Студия виджета и темы\nВо вкладке «Студия» есть живое превью виджета: меняй тему, двигай блоки (↑ ↓) и добавляй новые элементы на рабочий стол!"
+            "1/4 • Уроки и звонки
+На вкладке «Уроки» уже загружено твоё расписание. Нажми на любую карточку урока, чтобы изменить предмет или кабинет.",
+            "2/4 • Свои события и заметки
+Во вкладках «События» и «Заметки» можно записывать контрольные, встречи, домашние задания и идеи.",
+            "3/4 • Будильник и таймер
+Во вкладке «Время» доступен быстрый таймер (5–45 мин) и будильники со звуком и вибрацией.",
+            "4/4 • Студия виджета и темы
+Во вкладке «Студия» есть живое превью виджета: меняй тему, двигай блоки (↑ ↓) и добавляй новые элементы на рабочий стол!"
         )
         var step = 0
 
